@@ -132,7 +132,7 @@ object ModuleSkinChanger : ClientModule("SkinChanger", ModuleCategories.RENDER) 
         abstract suspend fun uploadSkin()
 
         object Online : Mode("Online") {
-            private val username = text("Username", "LiquidBounce")
+            private val username = text("Username", "KittyClient")
 
             init {
                 username.asStateFlow().debounceUntilInGame { username ->

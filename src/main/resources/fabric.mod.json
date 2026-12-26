@@ -3,8 +3,9 @@
   "id": "liquidbounce",
   "version": "${version}",
   "name": "Kitty Client",
-  "description": "Kitty Client, a modified version of LiquidBounce by CCBlueX (GPL-3.0).",
+  "description": "Kitty Client is a cat-themed Minecraft client with custom hats, knives, emotes and a glass mod menu.\nMade by Tanku.\n\nBased on LiquidBounce by CCBlueX (GPL-3.0), modified.",
   "authors": [
+    "Tanku",
     "CCBlueX"
   ],
   "contributors": $contributors,

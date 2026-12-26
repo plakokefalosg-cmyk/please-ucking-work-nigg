@@ -183,6 +183,31 @@ object ModuleKittyEmotes : ClientModule("KittyEmotes", ModuleCategories.RENDER) 
                     for (i in -4..4) box(0.015, 0.36, 0.6, 1.36, 1.39, i * 0.07, silver)
                 }
                 box(0.5, 0.68, 0.98, -0.55, -0.42, 0.0, Color4b(245, 225, 190, 255))
+                val chrome = Color4b(215, 220, 232, 255)
+                val black = Color4b(20, 18, 24, 255)
+                for (x in listOf(-0.3, 0.3)) {
+                    box(0.18, 0.68, 0.76, -0.45, -0.1, x, black)
+                    box(0.18, 0.68, 1.15, -0.55, -0.45, x, black)
+                }
+                for (x in listOf(-0.57, 0.57)) box(0.03, 0.68, 1.04, 0.49, 0.57, x, chrome)
+                box(0.6, 1.0, 1.04, 0.49, 0.57, 0.0, chrome)
+                for (i in 0 until 10) {
+                    val a = i * Math.PI / 5
+                    val x = -0.3 + cos(a) * 0.14
+                    box(0.03, 0.84 + sin(a) * 0.14, 0.89 + sin(a) * 0.14, 0.3, 0.33, x, black)
+                }
+                for (x in listOf(-0.66, 0.66)) {
+                    box(0.012, 0.44, 0.47, -1.25, 1.25, x, chrome)
+                    box(0.02, 0.52, 0.56, -0.2, -0.02, x, chrome)
+                    for (z in listOf(-0.85, 0.85)) box(0.07, 0.5, 0.58, z - 0.32, z + 0.32, x, carLook.paint)
+                }
+                for (i in -3..3) box(0.02, 0.34, 0.44, 1.34, 1.37, i * 0.06, black)
+                box(0.16, 0.25, 0.33, -1.42, -1.38, 0.0, Color4b(250, 250, 250, 255))
+                for (x in listOf(-0.45, 0.45)) {
+                    box(0.05, 0.18, 0.26, -1.5, -1.28, x, chrome)
+                    box(0.04, 0.68, 0.86, -1.22, -1.14, x, carLook.paint)
+                }
+                box(0.66, 0.86, 0.91, -1.3, -1.08, 0.0, carLook.paint)
                 for (x in listOf(-0.42, 0.42)) {
                     box(0.13, 0.42, 0.52, 1.3, 1.33, x, Color4b(255, 240, 160, 255))
                     box(0.13, 0.42, 0.52, -1.33, -1.3, x, Color4b(230, 40, 40, 255))
@@ -194,6 +219,14 @@ object ModuleKittyEmotes : ClientModule("KittyEmotes", ModuleCategories.RENDER) 
                             fun rim(i: Int) = ground(out, 0.25 + sin(i * Math.PI / 6) * radius,
                                 z + cos(i * Math.PI / 6) * radius)
                             for (i in 0 until 12) face(ground(out, 0.25, z), rim(i), rim(i + 1), rim(i + 1), color)
+                        }
+                        val hub = x * 1.02
+                        for (k in 0 until 5) {
+                            val a = seconds() * 8 + k * Math.PI * 2 / 5
+                            fun spoke(angle: Double, r: Double) =
+                                ground(hub, 0.25 + sin(angle) * r, z + cos(angle) * r)
+                            face(spoke(a, 0.02), spoke(a - 0.12, 0.18), spoke(a + 0.12, 0.18), spoke(a, 0.02),
+                                Color4b(245, 248, 255, 255))
                         }
                     }
                 }

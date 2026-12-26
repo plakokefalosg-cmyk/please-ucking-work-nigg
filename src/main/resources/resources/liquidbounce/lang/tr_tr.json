@@ -518,7 +518,7 @@
   "liquidbounce.module.antiHunger.description": "Aç kalmanızı engeller.",
   "liquidbounce.module.antiHunger.messages.warnSprint": "Başka bir modül koşma paketlerine neden oldu, bu açlığa yol açabilir.",
   "liquidbounce.module.antiHunger.messages.warnBreak": "Bir blok kırıyorsunuz, bu açlığa yol açabilir.",
-  "liquidbounce.module.liquidChat.description": "Diğer LiquidBounce kullanıcılarıyla sohbet etmenizi sağlar.",
+  "liquidbounce.module.liquidChat.description": "Diğer KittyClient kullanıcılarıyla sohbet etmenizi sağlar.",
   "liquidbounce.module.consoleSpammer.description": "Sunucunun konsolunu hata mesajlarıyla spam yapar.",
   "liquidbounce.module.autoQueue.description": "Sunucularda mini oyun sıralarına otomatik olarak girer.",
   "liquidbounce.module.chams.description": "Oyuncuları duvarların içinden gösterir.",

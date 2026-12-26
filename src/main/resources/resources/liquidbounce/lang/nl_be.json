@@ -539,7 +539,7 @@
     "liquidbounce.module.antiHunger.description": "Voorkomt dat je honger krijgt.",
     "liquidbounce.module.antiHunger.messages.warnSprint": "Een andere module verzendt sprint-pakketten, wat honger kan veroorzaken.",
     "liquidbounce.module.antiHunger.messages.warnBreak": "Je breekt een blok, wat honger kan veroorzaken.",
-    "liquidbounce.module.liquidChat.description": "Laat je chatten met andere LiquidBounce-gebruikers.",
+    "liquidbounce.module.liquidChat.description": "Laat je chatten met andere KittyClient-gebruikers.",
     "liquidbounce.module.consoleSpammer.description": "Spamt de serverconsole met foutmeldingen.",
     "liquidbounce.module.autoQueue.description": "Sluit automatisch aan in mini-game wachtrijen.",
     "liquidbounce.module.chams.description": "Rendert spelers door muren heen.",

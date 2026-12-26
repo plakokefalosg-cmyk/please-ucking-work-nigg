@@ -18,6 +18,9 @@
  */
 package net.ccbluex.liquidbounce.features.module
 
+import net.ccbluex.liquidbounce.features.module.modules.player.ModuleDurabilityWarning
+import net.ccbluex.liquidbounce.features.module.modules.render.ModuleSusChunkFinder
+import net.ccbluex.liquidbounce.features.module.modules.render.ModuleKittyCustom
 import it.unimi.dsi.fastutil.objects.ObjectRBTreeSet
 import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap
 import net.ccbluex.fastutil.mapToArray
@@ -505,6 +508,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleMoreCarry,
             ModuleMultiActions,
             ModuleNewChunks,
+            ModuleSusChunkFinder,
             ModuleNameCollector,
             ModuleNoPitchLimit,
             ModulePingSpoof,
@@ -605,6 +609,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleRandomBases,
             ModuleKittyCosmetics,
             ModuleKittyKnives,
+            ModuleKittyCustom,
             ModuleKittyEmotes,
             ModuleKittySky,
             ModuleAntiExploit,
@@ -612,6 +617,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleAutoFish,
             ModuleAutoRespawn,
             ModuleDeathCoords,
+            ModuleDurabilityWarning,
             ModuleAutoWindCharge,
             ModuleOffhand,
             ModuleAutoShop,

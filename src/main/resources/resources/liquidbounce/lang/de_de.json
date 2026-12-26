@@ -478,7 +478,7 @@
   "liquidbounce.module.antiHunger.description": "Verhindert, dass du hungrig wirst.",
   "liquidbounce.module.antiHunger.messages.warnSprint": "Ein anderes Modul verursacht Sprintpakete, die zu Hunger führen konnten.",
   "liquidbounce.module.antiHunger.messages.warnBreak": "Du zerstörst einen Block, was zu Hunger führen könnte.",
-  "liquidbounce.module.liquidChat.description": "Ermöglicht dir, mit anderen LiquidBounce Benutzern zu chatten.",
+  "liquidbounce.module.liquidChat.description": "Ermöglicht dir, mit anderen KittyClient Benutzern zu chatten.",
   "liquidbounce.module.consoleSpammer.description": "Spamt die Konsole des Servers mit Fehlermeldungen zu.",
   "liquidbounce.module.autoQueue.description": "Tritt automatisch auf Mini Game Servern dem Spiel bei.",
   "liquidbounce.module.chams.description": "Rendert Spieler durch Wände.",

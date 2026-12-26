@@ -72,9 +72,9 @@ object ModuleSpammer : ClientModule("Spammer", ModuleCategories.MISC, disableOnQ
 
             private val texts by textList("Message", mutableListOf(
                 "LiquidBounce Nextgen | CCBlueX on [youtube] | liquidbounce{.net}",
-                "I'm using LiquidBounce Nextgen and you should too!",
-                "Check out LiquidBounce Nextgen - the best Minecraft client!",
-                "Tired of losing? Try LiquidBounce Nextgen!",
+                "I'm using KittyClient and you should too!",
+                "Check out KittyClient - the best Minecraft client!",
+                "Tired of losing? Try KittyClient!",
             ))
 
             override fun nextMessage(): String =

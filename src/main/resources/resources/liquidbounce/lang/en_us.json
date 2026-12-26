@@ -333,7 +333,7 @@
 
   "liquidbounce.command.models.subcommand.browse.description": "Opens the DL models directory.",
 
-  "liquidbounce.command.marketplace.description": "Manage marketplace items and interact with the LiquidBounce marketplace.",
+  "liquidbounce.command.marketplace.description": "Manage marketplace items and interact with the KittyClient marketplace.",
 
   "liquidbounce.command.marketplace.subcommand.list.description": "Lists all available marketplace items.",
   "liquidbounce.command.marketplace.subcommand.list.parameter.page.description": "The page number to display.",
@@ -726,7 +726,7 @@
   "liquidbounce.module.antiHunger.description": "Prevents you from getting hungry.",
   "liquidbounce.module.antiHunger.messages.warnSprint": "Another module caused sprint packets, which could lead to hunger.",
   "liquidbounce.module.antiHunger.messages.warnBreak": "You are breaking a block, which could lead to hunger.",
-  "liquidbounce.module.liquidChat.description": "Allows you to chat with other LiquidBounce users.",
+  "liquidbounce.module.liquidChat.description": "Allows you to chat with other KittyClient users.",
   "liquidbounce.module.consoleSpammer.description": "Spams the server's console with error messages.",
   "liquidbounce.module.autoQueue.description": "Automatically enters mini game queues on servers.",
   "liquidbounce.module.chams.description": "Renders player's through walls.",

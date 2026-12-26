@@ -44,7 +44,7 @@ import java.io.File
 // Chat formatting
 private val clientPrefix: Component = "".asText()
     .withStyle(ChatFormatting.RESET, ChatFormatting.GRAY)
-    .append(gradientText("LiquidBounce", Color4b.fromHex("#4677ff"), Color4b.fromHex("#24AA7F")))
+    .append(gradientText("KittyClient", Color4b.fromHex("#ff9f43"), Color4b.fromHex("#ffd9a8")))
     .append(" ▸ ".asText().withStyle(ChatFormatting.RESET, ChatFormatting.GRAY))
 
 fun regular(text: MutableComponent): MutableComponent = text.withStyle(ChatFormatting.GRAY)

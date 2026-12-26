@@ -19,19 +19,21 @@ object ModuleRandomBases : ClientModule("RandomBases", ModuleCategories.WORLD) {
     private val interval by int("Interval", 20, 5..300, "s")
     private val maxBases by int("MaxBases", 5, 1..30)
     private val elytra by boolean("Elytra", true)
-    private val showCoords by boolean("ShowCoords", false)
+    private val showCoords by boolean("ShowCoords", true)
+    private val baseY by int("Y", -40, -59..200)
 
     private val baseSize by enumChoice("Size", Size.MIXED)
 
     enum class Size(override val tag: String) : Tagged { MIXED("Mixed"), SMALL("Small"), BIG("Big") }
 
-    private var ticks = 0
+    @Volatile
+    private var cooldown = 0
 
     @Volatile
     private var built = 0
 
     override fun onDisabled() {
-        ticks = 0
+        cooldown = 0
         built = 0
     }
 
@@ -45,7 +47,8 @@ object ModuleRandomBases : ClientModule("RandomBases", ModuleCategories.WORLD) {
             return@handler
         }
         val dimension = mc.level?.dimension() ?: return@handler
-        if (dimension != Level.OVERWORLD || built >= maxBases || ticks++ % (interval * 20) != 0) return@handler
+        if (dimension != Level.OVERWORLD || built >= maxBases || cooldown-- > 0) return@handler
+        cooldown = interval * 20
 
         val angle = Random.nextDouble(2 * PI)
         val distance = Random.nextInt(40, 80)
@@ -56,20 +59,23 @@ object ModuleRandomBases : ClientModule("RandomBases", ModuleCategories.WORLD) {
         server.execute {
             val level = server.getLevel(dimension) ?: return@execute
             val w = if (big) 18 else 6
-            if (!level.hasChunk(x shr 4, z shr 4) || !level.hasChunk((x + w) shr 4, (z + w) shr 4)) return@execute
+            if (!level.hasChunk(x shr 4, z shr 4) || !level.hasChunk((x + w) shr 4, (z + w) shr 4)) {
+                cooldown = 20
+                return@execute
+            }
             val source = server.createCommandSourceStack().withLevel(level).withSuppressedOutput()
             fun command(text: String) {
                 server.commands.performPrefixedCommand(source, text)
             }
             fun set(dx: Int, dy: Int, dz: Int, block: String) =
-                command("setblock ${x + dx} ${level.minY + 5 + dy} ${z + dz} $block")
+                command("setblock ${x + dx} ${baseY + dy} ${z + dz} $block")
             fun fill(x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int, block: String) {
-                val y = level.minY + 5
+                val y = baseY
                 command("fill ${x + x1} ${y + y1} ${z + z1} ${x + x2} ${y + y2} ${z + z2} $block")
             }
             fun chest(dx: Int, dy: Int, dz: Int, withElytra: Boolean = false) {
                 set(dx, dy, dz, "chest")
-                val at = "${x + dx} ${level.minY + 5 + dy} ${z + dz}"
+                val at = "${x + dx} ${baseY + dy} ${z + dz}"
                 fun put(slot: Int, item: String, count: Int) =
                     command("item replace block $at container.$slot with $item $count")
                 if (withElytra) {
@@ -113,7 +119,7 @@ object ModuleRandomBases : ClientModule("RandomBases", ModuleCategories.WORLD) {
             }
 
             built++
-            val inside = if (big) "${x + 5} ${level.minY + 7} ${z + 6}" else "${x + 3} ${level.minY + 6} ${z + 3}"
+            val inside = if (big) "${x + 5} ${baseY + 2} ${z + 6}" else "${x + 3} ${baseY + 1} ${z + 3}"
             if (showCoords) mc.execute { chat("${if (big) "Big" else "Small"} base at $inside", this) }
         }
     }

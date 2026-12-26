@@ -14,7 +14,7 @@
             height="98"
             viewBox="0 0 261.263 98"
             role="img"
-            aria-label="LiquidBounce logo"
+            aria-label="KittyClient logo"
     >
         <defs>
             <linearGradient id={bannerGradientId} gradientUnits="userSpaceOnUse" spreadMethod="repeat"
@@ -87,7 +87,7 @@
 
     <div class="message">
         <div>Thank you for <span>{anniversary} Years</span></div>
-        <div>of LiquidBounce!</div>
+        <div>of KittyClient!</div>
     </div>
 </div>
 

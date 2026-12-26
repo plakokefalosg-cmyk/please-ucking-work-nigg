@@ -1,4 +1,5 @@
 <script lang="ts">
+    import KittySplash from "../title/KittySplash.svelte";
     import Header from "./header/Header.svelte";
     import {fly} from "svelte/transition";
     import {onMount} from "svelte";
@@ -15,6 +16,7 @@
 </script>
 
 <div class="menu">
+    <KittySplash splash={false}/>
     {#if ready}
         <div transition:fly|global={{duration: 700, y: -100}}>
             <Header/>
@@ -32,6 +34,12 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
+    background: radial-gradient(circle at 50% 115%, #2a1a0e, #050507 60%);
+  }
+
+  .menu > :global(div:not(.paws)) {
+    position: relative;
+    z-index: 1;
   }
 
   .menu-wrapper {

@@ -98,7 +98,7 @@ enum class QuickFix (
                 "Install Windows Updates",
                 "Install DirectX End-User Runtime",
                 "Install C++ Redistributable for Visual Studio 2017–2026",
-                "Restart LiquidBounce and try again."
+                "Restart KittyClient and try again."
             )
         }
     ),
@@ -116,7 +116,7 @@ enum class QuickFix (
                 "Navigate to App & browser control.",
                 "Click on Smart App Control settings.",
                 "Set Smart App Control to 'Off' and confirm if asked.",
-                "Restart LiquidBounce and try again."
+                "Restart KittyClient and try again."
             )
         }
     ),
@@ -127,7 +127,7 @@ enum class QuickFix (
                 "Disable System-wide proxy",
                 "Disable Web Security/AV software",
                 "Disable Smart App Control",
-                "Restart LiquidBounce and try again."
+                "Restart KittyClient and try again."
             )
         }
     ),
@@ -137,7 +137,7 @@ enum class QuickFix (
             arrayOf(
                 "Disable System-wide proxy",
                 "Disable Web Security/AV software",
-                "Restart LiquidBounce and try again."
+                "Restart KittyClient and try again."
             )
         }
     );

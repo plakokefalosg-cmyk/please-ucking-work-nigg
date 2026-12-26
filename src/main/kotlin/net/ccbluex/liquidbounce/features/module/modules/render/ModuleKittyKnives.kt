@@ -57,6 +57,16 @@ object ModuleKittyKnives : ClientModule("KittyKnives", ModuleCategories.RENDER) 
         CUSTOM("Custom colour", Color4b(0, 0, 0, 255), Color4b(0, 0, 0, 255))
     }
 
+    private val attack by enumChoice("AttackAnimation", Attack.SLASH)
+    private val drawFlip by boolean("DrawFlip", true)
+    private val idleBob by boolean("IdleBob", true)
+    private val trail by boolean("SwingTrail", true)
+
+    enum class Attack(override val tag: String) : Tagged { SLASH("Slash"), STAB("Stab"), SPIN("Spin") }
+
+    private var heldItem: Any? = null
+    private var drawnAt = 0L
+
     private fun rainbow(offset: Float): Color4b {
         val rgb = java.awt.Color.HSBtoRGB((System.currentTimeMillis() % 4000) / 4000f + offset, 0.8f, 1f)
         return Color4b((rgb shr 16) and 0xFF, (rgb shr 8) and 0xFF, rgb and 0xFF, 255)
@@ -65,7 +75,16 @@ object ModuleKittyKnives : ClientModule("KittyKnives", ModuleCategories.RENDER) 
     @Suppress("unused")
     private val renderHandler = handler<WorldRenderEvent> { event ->
         val player = mc.player ?: return@handler
-        if (!mc.options.cameraType.isFirstPerson || !player.mainHandItem.isSword) return@handler
+        val now = System.currentTimeMillis()
+        if (heldItem !== player.mainHandItem.item) {
+            heldItem = player.mainHandItem.item
+            drawnAt = now
+        }
+        if (!mc.options.cameraType.isFirstPerson || !player.mainHandItem.isSword || ModuleKittyCustom.hidesSword()) return@handler
+        val left = 1.0 - ((now - drawnAt) / 450.0).coerceIn(0.0, 1.0)
+        val drawing = if (drawFlip) left * left * left else 0.0
+        val bob = if (idleBob) sin((now % 100_000) / 450.0) * 0.012 else 0.0
+        val progress = player.getAttackAnim(event.partialTicks).toDouble()
 
         val look = player.getViewVector(event.partialTicks)
         val right = look.cross(Vec3(0.0, 1.0, 0.0)).normalize()
@@ -91,8 +110,14 @@ object ModuleKittyKnives : ClientModule("KittyKnives", ModuleCategories.RENDER) 
                 for (s in sides) {
                     // Positions are relative to the camera
                     val anchor = look.scale(0.6 + swing * 0.15).add(right.scale(s * (0.32 - swing * 0.2)))
-                        .add(up.scale(-0.24))
-                    val lean = 0.35 + swing * 1.3 + spin
+                        .add(up.scale(-0.24 + bob - drawing * 0.35))
+                        .add(look.scale(if (attack == Attack.STAB) swing * 0.35 else 0.0))
+                    val motion = when (attack) {
+                        Attack.SLASH -> swing * 1.3
+                        Attack.STAB -> swing * 0.25
+                        Attack.SPIN -> progress * Math.PI * 2
+                    }
+                    val lean = 0.35 + motion + spin + drawing * Math.PI * 2
                     val along = up.scale(cos(lean)).add(right.scale(-s * sin(lean))).add(look.scale(0.25)).normalize()
                     val across = along.cross(look).normalize().scale(s)
 
@@ -107,6 +132,18 @@ object ModuleKittyKnives : ClientModule("KittyKnives", ModuleCategories.RENDER) 
                         quad(at(from, low), at(from, high), at(to, high), at(to, low), color)
 
                     val grip = Color4b(30, 28, 36, 255)
+                    if (trail && swing > 0.05) {
+                        fun arc(k: Int, u: Double): Vec3 {
+                            val angle = lean - k * 0.14
+                            val dir = up.scale(cos(angle)).add(right.scale(-s * sin(angle))).add(look.scale(0.25))
+                            return anchor.add(dir.normalize().scale(u * 0.3))
+                        }
+                        for (k in 0 until 7) {
+                            val alpha = (swing * (150 - k * 20)).toInt().coerceIn(0, 255)
+                            quad(arc(k, 0.45), arc(k, 1.0), arc(k + 1, 1.0), arc(k + 1, 0.45),
+                                Color4b(tipColor.r, tipColor.g, tipColor.b, alpha))
+                        }
+                    }
                     if (knife == Knife.BUTTERFLY) {
                         box(-0.55, 0.0, 0.02, 0.09, grip)
                         box(-0.55, 0.0, -0.09, -0.02, grip)

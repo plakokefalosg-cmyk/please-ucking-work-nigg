@@ -18,6 +18,7 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.render
 
+import net.ccbluex.liquidbounce.config.types.list.Tagged
 import net.ccbluex.liquidbounce.event.events.WorldRenderEvent
 import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.misc.FriendManager
@@ -60,6 +61,14 @@ object ModuleTracers : ClientModule("Tracers", ModuleCategories.RENDER) {
 
     private val lineWidth by float("LineWidth", 1f, 1f..16f)
 
+    private val lineTo by enumChoice("LineTo", LineTo.FEET)
+    private val bodyLine by boolean("BodyLine", true)
+    private val distanceFade by boolean("DistanceFade", false)
+
+    enum class LineTo(override val tag: String, val height: Float) : Tagged {
+        FEET("Feet", 0f), BODY("Body", 0.5f), HEAD("Head", 0.9f)
+    }
+
     private val maximumDistance by float("MaximumDistance", 128F, 1F..512F)
 
     override fun onEnabled() {
@@ -90,19 +99,30 @@ object ModuleTracers : ClientModule("Tracers", ModuleCategories.RENDER) {
                         continue
                     }
 
-                    val color = if (FriendManager.isFriend(entity)) {
+                    val baseColor = if (FriendManager.isFriend(entity)) {
                         Color4b.BLUE
                     } else {
                         EntityTaggingManager.getTag(entity).color ?: modes.activeMode.getColor(entity)
                     }
 
+                    // Far targets get fainter, but never invisible
+                    val color = if (distanceFade) {
+                        baseColor.fade((1f - distanceSq / maxDistanceSq).coerceIn(0.25f, 1f))
+                    } else {
+                        baseColor
+                    }
+
                     val pos = relativeToCamera(entity.interpolateCurrentPosition(event.partialTicks)).toVec3f()
                     val topPos = pos.add(0f, entity.bbHeight, 0f)
 
+                    val target = pos.add(0f, entity.bbHeight * lineTo.height, 0f)
+
                     if (lineWidth == 1.0f) {
-                        drawLines(color.argb, eyeVector, pos, pos, topPos)
+                        drawLines(color.argb, eyeVector, target)
+                        if (bodyLine) drawLines(color.argb, pos, topPos)
                     } else {
-                        drawLinesWithWidth(color.argb, lineWidth, eyeVector, pos, pos, topPos)
+                        drawLinesWithWidth(color.argb, lineWidth, eyeVector, target)
+                        if (bodyLine) drawLinesWithWidth(color.argb, lineWidth, pos, topPos)
                     }
                 }
             }

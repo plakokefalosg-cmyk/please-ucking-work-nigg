@@ -326,7 +326,7 @@
   "liquidbounce.command.models.subcommand.delete.result.modelNotFound": "❌ 未找到模型%s。",
   "liquidbounce.command.models.subcommand.delete.result.modelDeleted": "✔ 模型%s已删除。",
 
-  "liquidbounce.command.marketplace.description": "管理市场物品和与 LiquidBounce 市场的交互。",
+  "liquidbounce.command.marketplace.description": "管理市场物品和与 KittyClient 市场的交互。",
 
   "liquidbounce.command.marketplace.subcommand.list.description": "列出所有可用的市场物品。",
   "liquidbounce.command.marketplace.subcommand.list.parameter.page.description": "要显示的页数。",
@@ -717,7 +717,7 @@
   "liquidbounce.module.antiHunger.messages.warnSprint": "其他模块造成了疾跑数据包，这可能导致饥饿。",
   "liquidbounce.module.antiHunger.messages.warnBreak": "你正在破坏方块，这可能导致饥饿。",
   "liquidbounce.tooltip.clickToCopy": "点击复制",
-  "liquidbounce.module.liquidChat.description": "允许你与其他LiquidBounce用户聊天。",
+  "liquidbounce.module.liquidChat.description": "允许你与其他KittyClient用户聊天。",
   "liquidbounce.module.consoleSpammer.description": "向服务器控制台发送大量错误信息。",
   "liquidbounce.module.autoQueue.description": "在服务器上自动加入小游戏队列。",
   "liquidbounce.module.chams.description": "渲染墙背后的玩家。",

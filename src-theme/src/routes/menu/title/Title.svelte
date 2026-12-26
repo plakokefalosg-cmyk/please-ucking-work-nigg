@@ -1,10 +1,12 @@
 <script lang="ts">
     import KittySplash from "./KittySplash.svelte";
-    import {exitClient, openScreen} from "../../../integration/rest";
+    import PlayerDoll from "./PlayerDoll.svelte";
+    import {browsePath, exitClient, openScreen} from "../../../integration/rest";
 
-    const defaults = {accent: "#ffb35c", waves: true, splash: true};
+    const defaults = {accent: "#ff9f43", waves: true, splash: true, doll: true};
     let look = $state({...defaults});
     let settings = $state(false);
+    let custom = $state(false);
     try {
         look = {...defaults, ...JSON.parse(localStorage.getItem("kitty.menu") ?? "{}")};
     } catch {
@@ -17,8 +19,16 @@
     <KittySplash waves={look.waves} splash={look.splash}/>
     <img src="img/kitty.png" alt=""/>
     <h1>Kitty Client</h1>
+    {#if look.doll}<PlayerDoll/>{/if}
     <nav>
-        {#if settings}
+        {#if custom}
+            <p>1. Export your model as OBJ (Blockbench: File, Export).<br/>
+                2. Name it hat.obj or sword.obj. Put its texture beside it as hat.png or sword.png.<br/>
+                3. In game, turn on KittyCustom in the LARP tab.</p>
+            <button onclick={() => browsePath("custom")}>Open my custom folder</button>
+            <button onclick={() => custom = false}>Back</button>
+        {:else if settings}
+            <label>Drag my player <input type="checkbox" bind:checked={look.doll}/></label>
             <label>Accent color <input type="color" bind:value={look.accent}/></label>
             <label>Paw prints <input type="checkbox" bind:checked={look.waves}/></label>
             <label>Start splash <input type="checkbox" bind:checked={look.splash}/></label>
@@ -29,6 +39,7 @@
             <button onclick={() => openScreen("singleplayer")}>Singleplayer</button>
             <button onclick={() => openScreen("multiplayer")}>Multiplayer</button>
             <button onclick={() => openScreen("options")}>Minecraft Settings</button>
+            <button onclick={() => custom = true}>Custom Hats & Swords</button>
             <button onclick={() => settings = true}>Kitty Settings</button>
             <button onclick={exitClient}>Quit Game</button>
         {/if}
@@ -36,7 +47,8 @@
 </div>
 
 <style>
-  .title { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(circle at 50% 110%, #3a2140, #0b0a10 60%); color: #f4eee8; }
+  .title { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(circle at 50% 110%, #2a1a0e, #050507 60%); color: #f4eee8; }
+  p { max-width: 460px; line-height: 1.7; text-align: center; }
   img { width: 96px; position: relative; }
   h1 { margin: 0 0 18px; font-size: 34px; letter-spacing: 6px; text-transform: uppercase; position: relative; }
   nav { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }

@@ -194,7 +194,7 @@ object AutoConfig {
 
         if (lbVersion != null) {
             chat(
-                regular("with LiquidBounce "),
+                regular("with KittyClient "),
                 variable(lbVersion),
                 regular(" "),
                 variable(lbCommit ?: "")

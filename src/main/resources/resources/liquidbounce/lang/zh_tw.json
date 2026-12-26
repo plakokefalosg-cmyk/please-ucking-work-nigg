@@ -613,7 +613,7 @@
   "liquidbounce.module.antiHunger.description": "防止你飢餓。",
   "liquidbounce.module.antiHunger.messages.warnSprint": "其他模組造成了疾跑數據包，這可能會導致飢餓。",
   "liquidbounce.module.antiHunger.messages.warnBreak": "你正在破壞方塊，這可能會導致飢餓。",
-  "liquidbounce.module.liquidChat.description": "允許你与其他LiquidBounce用户聊天。",
+  "liquidbounce.module.liquidChat.description": "允許你与其他KittyClient用户聊天。",
   "liquidbounce.module.consoleSpammer.description": "向伺服器控制台發送大量錯誤資訊。",
   "liquidbounce.module.autoQueue.description": "在伺服器上自動加入小游戏隊列。",
   "liquidbounce.module.chams.description": "渲染牆背後的玩家。",

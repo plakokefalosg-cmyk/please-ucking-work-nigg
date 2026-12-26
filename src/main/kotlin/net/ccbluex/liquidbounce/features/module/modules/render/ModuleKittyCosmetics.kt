@@ -69,6 +69,36 @@ object ModuleKittyCosmetics : ClientModule("KittyCosmetics", ModuleCategories.RE
     private val wizardLook = tree(KittyLook("WizardStyle", Color4b(110, 60, 210, 255)))
     private val santaLook = tree(KittyLook("SantaStyle", Color4b(200, 30, 40, 255)))
 
+    private val extraHat by enumChoice("MoreHats", ExtraHat.NONE)
+    private val extraHatLook = tree(KittyLook("MoreHatsStyle", Color4b(150, 90, 50, 255)))
+
+    enum class ExtraHat(override val tag: String) : Tagged {
+        NONE("None"),
+        COWBOY("Cowboy"),
+        FEDORA("Fedora"),
+        SOMBRERO("Sombrero"),
+        STRAW("Straw"),
+        PARTY("Party"),
+        CHEF("Chef"),
+        GRADUATION("Graduation"),
+        FEZ("Fez"),
+        BEANIE("Beanie"),
+        CAT_BEANIE("Cat Beanie"),
+        BUCKET("Bucket"),
+        MUSHROOM("Mushroom"),
+        FROG("Frog"),
+        UFO("Ufo"),
+        PIRATE("Pirate"),
+        VIKING("Viking"),
+        PROPELLER("Propeller"),
+        TRAFFIC_CONE("Traffic Cone"),
+        CAKE("Cake"),
+        SAILOR("Sailor"),
+        HEADPHONES("Headphones"),
+        FLOWER_CROWN("Flower Crown"),
+        BOW("Bow")
+    }
+
     private val points = ArrayDeque<Pair<Vec3, Long>>()
 
     override fun onDisabled() = points.clear()
@@ -122,6 +152,7 @@ object ModuleKittyCosmetics : ClientModule("KittyCosmetics", ModuleCategories.RE
                         mesh.part(topHat, hatLook) { topHat(head) }
                         mesh.part(wizardHat, wizardLook) { wizard(head) }
                         mesh.part(santaHat, santaLook) { santa(head, side) }
+                        mesh.part(extraHat != ExtraHat.NONE, extraHatLook) { extraHat(head, side) }
                         mesh.part(pet, petLook) {
                             val hover = 1.1 + sin(time * 2.0) * 0.08
                             val spot = pos.add(right.scale(0.75)).add(0.0, hover, 0.0)
@@ -141,6 +172,164 @@ object ModuleKittyCosmetics : ClientModule("KittyCosmetics", ModuleCategories.RE
 
     private fun round(center: Vec3, i: Double, segments: Int, radius: Double, y: Double) =
         center.add(cos(i * 2 * Math.PI / segments) * radius, y, sin(i * 2 * Math.PI / segments) * radius)
+
+    /** Spins a side profile of (radius, height) pairs around the head. */
+    private fun KittyMesh.lathe(center: Vec3, color: Color4b, vararg rings: Pair<Double, Double>) {
+        for (k in 0 until rings.size - 1) {
+            val (r0, y0) = rings[k]
+            val (r1, y1) = rings[k + 1]
+            for (i in 0 until 20) {
+                val n = i.toDouble()
+                quad(round(center, n, 20, r0, y0), round(center, n + 1, 20, r0, y0),
+                    round(center, n + 1, 20, r1, y1), round(center, n, 20, r1, y1), color)
+            }
+        }
+    }
+
+    private fun KittyMesh.extraHat(head: Vec3, side: Vec3) {
+        val front = Vec3(0.0, 1.0, 0.0).cross(side)
+        val white = Color4b(245, 245, 250, 255)
+        val black = Color4b(25, 22, 30, 255)
+        val gold = Color4b(255, 205, 60, 255)
+        fun at(x: Double, y: Double, z: Double = 0.0) = head.add(side.scale(x)).add(front.scale(z)).add(0.0, y, 0.0)
+        fun cap(color: Color4b) = lathe(head, color, 0.29 to 0.0, 0.28 to 0.13, 0.2 to 0.23, 0.01 to 0.28)
+        fun band(radius: Double, y: Double, color: Color4b) = lathe(head, color, radius to y, radius to y + 0.06)
+
+        when (extraHat) {
+            ExtraHat.NONE -> Unit
+            ExtraHat.COWBOY -> {
+                lathe(head, main(), 0.52 to 0.1, 0.42 to 0.01, 0.26 to 0.02, 0.23 to 0.28, 0.14 to 0.31, 0.01 to 0.25)
+                band(0.262, 0.04, black)
+            }
+            ExtraHat.FEDORA -> {
+                lathe(head, main(), 0.42 to 0.0, 0.27 to 0.02, 0.23 to 0.25, 0.01 to 0.22)
+                band(0.272, 0.04, black)
+            }
+            ExtraHat.SOMBRERO -> {
+                lathe(head, main(), 0.8 to 0.12, 0.66 to -0.01, 0.25 to 0.02, 0.16 to 0.34, 0.01 to 0.4)
+                circle(at(0.0, 0.12), 0.8, 0.018, Color4b(220, 40, 60, 255))
+                band(0.245, 0.06, gold)
+            }
+            ExtraHat.STRAW -> {
+                lathe(head, Color4b(225, 190, 110, 255), 0.55 to 0.0, 0.26 to 0.03, 0.25 to 0.18, 0.01 to 0.2)
+                band(0.262, 0.05, main())
+            }
+            ExtraHat.PARTY -> {
+                lathe(head, main(), 0.21 to 0.0, 0.14 to 0.18)
+                lathe(head, gold, 0.14 to 0.18, 0.08 to 0.34)
+                lathe(head, main(), 0.08 to 0.34, 0.01 to 0.5)
+                ball(at(0.0, 0.54), 0.06, white)
+            }
+            ExtraHat.CHEF -> lathe(head, white, 0.25 to 0.0, 0.25 to 0.22, 0.36 to 0.34, 0.3 to 0.48, 0.01 to 0.52)
+            ExtraHat.GRADUATION -> {
+                lathe(head, black, 0.28 to 0.0, 0.26 to 0.13, 0.01 to 0.14)
+                quad(at(0.0, 0.15, 0.48), at(0.48, 0.15), at(0.0, 0.15, -0.48), at(-0.48, 0.15), black)
+                path(listOf(at(0.0, 0.17), at(0.32, 0.17, 0.1), at(0.34, -0.05, 0.1)), 0.012, gold)
+                ball(at(0.34, -0.07, 0.1), 0.04, gold)
+            }
+            ExtraHat.FEZ -> {
+                lathe(head, Color4b(170, 25, 35, 255), 0.24 to 0.0, 0.18 to 0.3, 0.01 to 0.31)
+                path(listOf(at(0.0, 0.32), at(0.2, 0.3), at(0.24, 0.08)), 0.012, black)
+            }
+            ExtraHat.BEANIE -> {
+                cap(main())
+                band(0.3, 0.0, dark())
+                ball(at(0.0, 0.33), 0.08, white)
+            }
+            ExtraHat.CAT_BEANIE -> {
+                cap(main())
+                band(0.3, 0.0, dark())
+                for (s in listOf(-1.0, 1.0)) {
+                    tri(at(s * 0.06, 0.24, 0.02), at(s * 0.27, 0.14, 0.02), at(s * 0.25, 0.42), dark())
+                    tri(at(s * 0.1, 0.24, 0.05), at(s * 0.23, 0.18, 0.05), at(s * 0.23, 0.36, 0.02), Color4b(255, 150, 190, 255))
+                }
+            }
+            ExtraHat.BUCKET -> lathe(head, main(), 0.43 to -0.03, 0.28 to 0.08, 0.23 to 0.27, 0.01 to 0.28)
+            ExtraHat.MUSHROOM -> {
+                lathe(head, Color4b(215, 40, 45, 255), 0.2 to 0.0, 0.56 to 0.05, 0.45 to 0.26, 0.25 to 0.38, 0.01 to 0.42)
+                for (i in 0 until 6) ball(round(head, i.toDouble(), 6, 0.4, 0.27), 0.065, white)
+                ball(at(0.0, 0.42), 0.08, white)
+            }
+            ExtraHat.FROG -> {
+                val green = Color4b(90, 180, 70, 255)
+                cap(green)
+                for (s in listOf(-1.0, 1.0)) {
+                    ball(at(s * 0.15, 0.27, 0.08), 0.1, green)
+                    ball(at(s * 0.15, 0.29, 0.16), 0.05, white)
+                    ball(at(s * 0.15, 0.29, 0.21), 0.022, black)
+                }
+            }
+            ExtraHat.UFO -> {
+                val lift = 0.05 * sin(time * 3)
+                lathe(head, Color4b(150, 160, 180, 255), 0.01 to 0.3 + lift, 0.45 to 0.38 + lift, 0.18 to 0.46 + lift)
+                lathe(head, Color4b(120, 255, 180, 190), 0.18 to 0.46 + lift, 0.13 to 0.56 + lift, 0.01 to 0.61 + lift)
+                for (i in 0 until 8) ball(round(head, i + time * 2, 8, 0.42, 0.37 + lift), 0.03, if (i % 2 == 0) gold else main())
+            }
+            ExtraHat.PIRATE -> {
+                lathe(head, black, 0.3 to 0.0, 0.27 to 0.2, 0.01 to 0.29)
+                for (z in listOf(-0.27, 0.27)) tri(at(-0.5, 0.04, z), at(0.5, 0.04, z), at(0.0, 0.34, z), black)
+                ball(at(0.0, 0.16, 0.29), 0.055, white)
+                line(at(-0.09, 0.09, 0.29), at(0.09, 0.14, 0.29), 0.012, white)
+                line(at(-0.09, 0.14, 0.29), at(0.09, 0.09, 0.29), 0.012, white)
+            }
+            ExtraHat.VIKING -> {
+                lathe(head, Color4b(140, 145, 155, 255), 0.29 to 0.0, 0.25 to 0.19, 0.01 to 0.3)
+                band(0.3, 0.0, gold)
+                for (s in listOf(-1.0, 1.0)) {
+                    tube(listOf(at(s * 0.26, 0.1), at(s * 0.43, 0.14), at(s * 0.5, 0.27), at(s * 0.47, 0.42)), 0.07, 0.005, white)
+                }
+            }
+            ExtraHat.PROPELLER -> {
+                cap(main())
+                line(at(0.0, 0.28), at(0.0, 0.4), 0.018, black)
+                for (i in 0 until 3) {
+                    val base = i * 3.0 + time * 9
+                    tri(at(0.0, 0.4), round(head, base, 9, 0.34, 0.39), round(head, base + 0.6, 9, 0.34, 0.42), gold)
+                }
+            }
+            ExtraHat.TRAFFIC_CONE -> {
+                val orange = Color4b(245, 110, 20, 255)
+                lathe(head, orange, 0.34 to 0.0, 0.34 to 0.04, 0.22 to 0.04, 0.15 to 0.22)
+                lathe(head, white, 0.15 to 0.22, 0.1 to 0.36)
+                lathe(head, orange, 0.1 to 0.36, 0.03 to 0.55, 0.01 to 0.56)
+            }
+            ExtraHat.CAKE -> {
+                lathe(head, Color4b(245, 200, 160, 255), 0.3 to 0.0, 0.3 to 0.17)
+                lathe(head, Color4b(255, 130, 175, 255), 0.31 to 0.15, 0.31 to 0.21, 0.01 to 0.22)
+                for (i in 0 until 5) {
+                    val foot = round(head, i.toDouble(), 5, 0.18, 0.22)
+                    line(foot, foot.add(0.0, 0.11, 0.0), 0.014, white)
+                    ball(foot.add(0.0, 0.14 + 0.01 * sin(time * 12 + i), 0.0), 0.022, gold)
+                }
+            }
+            ExtraHat.SAILOR -> {
+                lathe(head, white, 0.25 to 0.0, 0.33 to 0.14, 0.01 to 0.18)
+                band(0.27, 0.02, Color4b(30, 60, 150, 255))
+            }
+            ExtraHat.HEADPHONES -> {
+                val arc = (0..12).map { at(cos(it * Math.PI / 12) * 0.31, -0.2 + sin(it * Math.PI / 12) * 0.28) }
+                tube(arc, 0.035, 0.035, black)
+                for (s in listOf(-1.0, 1.0)) {
+                    ball(at(s * 0.31, -0.23), 0.11, main())
+                    ball(at(s * 0.4, -0.23), 0.045, pale())
+                }
+            }
+            ExtraHat.FLOWER_CROWN -> {
+                circle(at(0.0, 0.03), 0.28, 0.02, Color4b(70, 140, 60, 255))
+                for (i in 0 until 10) {
+                    val flower = round(head, i.toDouble(), 10, 0.29, 0.05)
+                    ball(flower, 0.05, if (i % 2 == 0) Color4b(255, 120, 170, 255) else main())
+                    ball(flower.add(0.0, 0.045, 0.0), 0.02, gold)
+                }
+            }
+            ExtraHat.BOW -> {
+                for (s in listOf(-1.0, 1.0)) {
+                    tri(at(0.1, 0.06), at(0.1 + s * 0.2, 0.17), at(0.1 + s * 0.2, -0.02), main())
+                }
+                ball(at(0.1, 0.07), 0.05, dark())
+            }
+        }
+    }
 
     private fun KittyMesh.wings(root: Vec3, right: Vec3, back: Vec3) {
         val flap = 0.6 + 0.35 * sin(time * 3.0)
